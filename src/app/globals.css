@@ -1,26 +1,111 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --color-camrilla-orange: #FB6130;
+  --color-camrilla-coral: #F0463D;
+  --color-camrilla-red: #E63849;
+  --color-camrilla-crimson: #CC134E;
+  --color-camrilla-magenta: #A0044E;
+  --color-camrilla-blush: #FFF8F6;
+  --color-camrilla-tint: #FFF0EC;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ffffff;
+  --foreground: #1a1215;
+  --card: #ffffff;
+  --card-foreground: #1a1215;
+  --popover: #ffffff;
+  --popover-foreground: #1a1215;
+  --primary: #cc134e;
+  --primary-foreground: #ffffff;
+  --secondary: #fff0ec;
+  --secondary-foreground: #a0044e;
+  --muted: #faf6f5;
+  --muted-foreground: #5c4d52;
+  --accent: #fff0ec;
+  --accent-foreground: #cc134e;
+  --destructive: #e63849;
+  --border: #f0e4e6;
+  --input: #f0e4e6;
+  --ring: #e63849;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.camrilla-gradient {
+  background: linear-gradient(135deg, #fb6130 0%, #e63849 45%, #cc134e 75%, #a0044e 100%);
+}
+
+.camrilla-gradient-text {
+  background: linear-gradient(135deg, #fb6130 0%, #e63849 45%, #a0044e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.camrilla-hero-glow {
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 42%, rgba(251, 97, 48, 0.18) 0%, rgba(230, 56, 73, 0.1) 42%, rgba(160, 4, 78, 0) 76%),
+    radial-gradient(ellipse 46% 38% at 50% 62%, rgba(204, 19, 78, 0.1) 0%, transparent 72%);
+}
+
+.camrilla-hero-bg {
+  background-color: #fffbf7;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(251, 97, 48, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 15%, rgba(230, 56, 73, 0.11) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 50% 78%, rgba(204, 19, 78, 0.09) 0%, transparent 65%),
+    linear-gradient(180deg, #fffcf8 0%, #fff5f1 55%, #fff0f3 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
