@@ -9,13 +9,13 @@ export default function AndroidDownloadButton({ className }) {
       rel="noopener noreferrer"
       aria-label="Get Camrilla on Google Play"
       className={cn(
-        "group inline-flex min-w-[186px] items-center gap-3 rounded-xl border border-white/10 bg-[#0B0B0C] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1A1A1D] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB6130] active:translate-y-0",
+        "group inline-flex min-w-[224px] items-center gap-3.5 rounded-2xl border border-white/10 bg-[#0B0B0C] px-6 py-3.5 text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1A1A1D] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB6130] active:translate-y-0",
         className
       )}
     >
       <svg
         viewBox="0 0 24 24"
-        className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
+        className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105"
         aria-hidden="true"
       >
         <path
@@ -37,10 +37,10 @@ export default function AndroidDownloadButton({ className }) {
       </svg>
 
       <span className="flex flex-col text-left leading-tight">
-        <span className="text-[10px] font-medium tracking-wider text-white/80 uppercase">
+        <span className="text-[11px] font-medium tracking-wider text-white/80 uppercase">
           GET IT ON
         </span>
-        <span className="text-[17px] font-semibold tracking-tight text-white">
+        <span className="text-xl font-semibold tracking-tight text-white">
           Google Play
         </span>
       </span>

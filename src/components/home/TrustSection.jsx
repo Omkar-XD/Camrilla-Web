@@ -57,20 +57,20 @@ export default function TrustSection() {
       ref={sectionRef}
       id="stats"
       aria-label="Camrilla key statistics"
-      className="relative bg-gradient-to-b from-[#FFF0F3] via-[#FFF7F6] to-white pt-2 pb-12 sm:pt-4 sm:pb-14"
+      className="relative bg-gradient-to-b from-transparent via-white/70 to-white pt-14 pb-16 sm:pt-16 sm:pb-20"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-10 lg:gap-14">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-12 lg:gap-16">
           {TRUST_HIGHLIGHTS.map((item, index) => (
             <Fragment key={item.label}>
               <div
                 data-trust-card
-                className="flex h-[108px] w-[140px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFF4EB] via-[#FFF1F1] to-[#FCE9F2] px-4 py-3 text-center sm:h-[116px] sm:w-[152px] will-change-[opacity,transform]"
+                className="flex h-[132px] w-[184px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFF4EB] via-[#FFF1F2] to-[#FCE9F2] px-6 py-4 text-center shadow-[0_10px_28px_rgba(204,19,78,0.04)] sm:h-[144px] sm:w-[210px] will-change-[opacity,transform]"
               >
-                <p className="camrilla-gradient-text font-heading text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">
+                <p className="camrilla-gradient-text font-heading text-3xl font-extrabold tracking-tight sm:text-[2.25rem]">
                   {item.value}
                 </p>
-                <p className="mt-1.5 font-serif text-sm font-medium text-[#1A1215] sm:text-[15px]">
+                <p className="mt-2 font-serif text-base font-medium text-[#1A1215] sm:text-lg">
                   {item.label}
                 </p>
               </div>
@@ -79,7 +79,7 @@ export default function TrustSection() {
                 <span
                   data-trust-dot
                   aria-hidden="true"
-                  className="camrilla-gradient hidden h-3 w-3 shrink-0 rounded-full sm:inline-block will-change-[opacity,transform]"
+                  className="camrilla-gradient hidden h-3.5 w-3.5 shrink-0 rounded-full sm:inline-block will-change-[opacity,transform]"
                 />
               )}
             </Fragment>

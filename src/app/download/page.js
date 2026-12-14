@@ -1,35 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import appLogo from "@/assets/logo/app-logo.webp";
 import AndroidDownloadButton from "@/components/home/download/AndroidDownloadButton";
-import IOSDownloadButton from "@/components/home/download/IOSDownloadButton";
-import {
-  ANDROID_PLAY_STORE_URL,
-  IOS_APP_STORE_URL,
-  SITE_META,
-} from "@/lib/constants";
-
-function detectPlatform() {
-  if (typeof navigator === "undefined") return "desktop";
-  const ua = navigator.userAgent || "";
-  if (/android/i.test(ua)) return "android";
-  if (/iPad|iPhone|iPod/.test(ua)) return "ios";
-  return "desktop";
-}
+import { ANDROID_PLAY_STORE_URL, SITE_META } from "@/lib/constants";
 
 export default function DownloadPage() {
-  const [platform] = useState(() => detectPlatform());
-
   useEffect(() => {
-    if (platform === "android") {
-      window.location.replace(ANDROID_PLAY_STORE_URL);
-    } else if (platform === "ios" && IOS_APP_STORE_URL) {
-      window.location.replace(IOS_APP_STORE_URL);
-    }
-  }, [platform]);
+    window.location.replace(ANDROID_PLAY_STORE_URL);
+  }, []);
 
   return (
     <main className="camrilla-hero-bg flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center">
@@ -47,29 +28,13 @@ export default function DownloadPage() {
           Download {SITE_META.name}
         </h1>
 
-        {platform === "android" && (
-          <p className="mt-2 text-sm text-[#5C4D52]">
-            Redirecting you to Google Play Store… If you are not redirected
-            automatically, tap below.
-          </p>
-        )}
+        <p className="mt-2 text-sm text-[#5C4D52]">
+          Redirecting you to Google Play Store… If you are not redirected
+          automatically, tap below.
+        </p>
 
-        {platform === "ios" && !IOS_APP_STORE_URL && (
-          <p className="mt-2 text-sm text-[#5C4D52]">
-            Camrilla for iOS is coming soon. Meanwhile, Camrilla is available on
-            Android via Google Play.
-          </p>
-        )}
-
-        {platform === "desktop" && (
-          <p className="mt-2 text-sm text-[#5C4D52]">
-            Choose your platform below to get {SITE_META.name} on your phone.
-          </p>
-        )}
-
-        <div className="mt-6 flex flex-col items-center gap-3">
+        <div className="mt-6 flex justify-center">
           <AndroidDownloadButton className="w-full justify-center" />
-          <IOSDownloadButton className="w-full justify-center" />
         </div>
 
         <Link

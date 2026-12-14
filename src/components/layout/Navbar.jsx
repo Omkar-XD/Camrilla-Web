@@ -33,16 +33,20 @@ export default function Navbar() {
         </Link>
 
         {/* Independent Top-Right Floating White Navigation Pill */}
-        <div className="pointer-events-auto flex items-center rounded-full border border-[#F0E4E6]/90 bg-white/95 p-1.5 shadow-[0_10px_32px_rgba(26,18,21,0.08)] backdrop-blur-md">
+        <div className="pointer-events-auto flex items-center rounded-full bg-white p-1.5 shadow-[0_8px_28px_rgba(26,18,21,0.06)]">
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 pl-3 pr-2 lg:flex"
+            className="hidden items-center gap-3 pl-5 pr-3 lg:flex"
           >
-            {NAV_LINKS.map((item) => (
+            {NAV_LINKS.map((item, index) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#4A3D42] transition-colors hover:bg-[#FFF0EC] hover:text-[#CC134E]"
+                className={`rounded-full px-3.5 py-1.5 font-sans text-[15px] font-normal tracking-normal transition-colors ${
+                  index === 0
+                    ? "camrilla-gradient-text"
+                    : "text-[#1A1215] hover:text-[#CC134E]"
+                }`}
               >
                 {item.label}
               </a>

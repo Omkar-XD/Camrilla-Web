@@ -205,6 +205,7 @@ export default function HowItWorks() {
               scrub: 0.7,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 1,
             },
           });
 
@@ -401,7 +402,23 @@ export default function HowItWorks() {
         }
       );
 
-      return () => mm.revert();
+      const handleLoad = () => {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      };
+
+      const rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      });
+
+      window.addEventListener("load", handleLoad);
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.removeEventListener("load", handleLoad);
+        mm.revert();
+      };
     },
     {
       scope: sectionRef,
@@ -413,30 +430,30 @@ export default function HowItWorks() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative overflow-x-clip bg-white pt-4 pb-10 sm:pt-6 sm:pb-14"
+      className="relative overflow-x-clip bg-white pt-14 pb-10 sm:pt-18 sm:pb-14"
     >
       <div
         ref={stageRef}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl bg-white px-4 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto mb-2 max-w-2xl text-center sm:mb-4">
+        <div className="mx-auto mb-2 max-w-2xl text-center sm:mb-3">
           <h2
             id="how-it-works-heading"
-            className="font-serif text-3xl font-normal tracking-tight text-[#1A1215] sm:text-4xl lg:text-[2.85rem]"
+            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[3.1rem]"
           >
             How Does{" "}
-            <span className="camrilla-gradient-text italic">Camrilla Work?</span>
+            <span className="camrilla-gradient-text">Camrilla Work?</span>
           </h2>
-          <p className="mt-2 flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-[#CC134E] uppercase sm:text-[13px]">
-            <span className="h-1 w-1 rounded-full bg-[#1A1215]" aria-hidden="true" />
-            <span>HOW IT WORKS</span>
-            <span className="h-1 w-1 rounded-full bg-[#1A1215]" aria-hidden="true" />
+          <p className="mt-2.5 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase sm:text-[13px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
+            <span className="camrilla-gradient-text">HOW IT WORKS</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
           </p>
         </div>
 
         <div
           ref={innerRef}
-          className="relative w-full space-y-7 md:h-[610px] md:space-y-0 lg:h-[690px] xl:h-[710px]"
+          className="relative w-full space-y-7 md:h-[530px] md:space-y-0 lg:h-[565px] xl:h-[585px]"
         >
           {/* ------------------------------------------
               INFORMATION CARDS
@@ -453,7 +470,7 @@ export default function HowItWorks() {
                 key={step.id}
                 data-how-card
                 className={cn(
-                  "relative flex flex-col justify-between overflow-hidden rounded-3xl border p-6 shadow-[0_18px_48px_rgba(26,18,21,0.07)] sm:p-8 md:absolute md:top-1/2 md:z-20 md:h-[480px] md:w-[47%] md:p-7 lg:h-[520px] lg:p-9 xl:h-[540px] will-change-[opacity,transform]",
+                  "relative flex flex-col justify-between overflow-hidden rounded-3xl border p-6 shadow-[0_18px_48px_rgba(26,18,21,0.07)] sm:p-7 md:absolute md:top-1/2 md:z-20 md:h-[420px] md:w-[47%] md:p-6 lg:h-[445px] lg:p-8 xl:h-[460px] will-change-[opacity,transform]",
                   theme.cardBg,
                   theme.border,
                   theme.slotClass
@@ -534,7 +551,7 @@ export default function HowItWorks() {
             {/* Background concentric circles */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full lg:h-[520px] lg:w-[520px] xl:h-[570px] xl:w-[570px]"
+              className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full lg:h-[475px] lg:w-[475px] xl:h-[520px] xl:w-[520px]"
             >
               <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(251,97,48,0.14)_0%,rgba(244,114,182,0.13)_55%,rgba(204,19,78,0.04)_75%,transparent_100%)]" />
 
@@ -543,8 +560,8 @@ export default function HowItWorks() {
               <div className="absolute inset-[25%] rounded-full bg-[radial-gradient(circle,rgba(204,19,78,0.09)_0%,transparent_100%)]" />
             </div>
 
-            {/* Large phone */}
-            <div className="relative z-10 w-[78%] max-w-[360px] lg:max-w-[390px] xl:max-w-[400px]">
+            {/* Large phone matching reference height & card balance */}
+            <div className="relative z-10 w-[74%] max-w-[305px] lg:max-w-[340px] xl:max-w-[365px]">
               <PhoneMockup className="drop-shadow-[0_24px_48px_rgba(160,4,78,0.17)]">
                 <div className="relative h-full w-full overflow-hidden bg-white">
                   {HOW_IT_WORKS_STEPS.map((step, index) => (

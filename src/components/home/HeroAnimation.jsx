@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { Download, ArrowUpRight } from "lucide-react";
 import PhoneMockup from "@/components/home/PhoneMockup";
 import PhoneScreenTransition from "@/components/home/PhoneScreenTransition";
+import HeroIllustrations from "@/components/home/HeroIllustrations";
 import DownloadSection from "@/components/home/download/DownloadSection";
 import { ANDROID_PLAY_STORE_URL, HERO_COPY } from "@/lib/constants";
 
@@ -41,8 +42,28 @@ export default function HeroAnimation() {
       const buttonsEl = downloadWrap.querySelector("[data-download-buttons]");
       const trustEl = downloadWrap.querySelector("[data-download-trust]");
       const downloadItems = [qrEl, buttonsEl, trustEl].filter(Boolean);
+      const illustrations = Array.from(
+        stage.querySelectorAll("[data-hero-illust]")
+      );
 
       if (!splashScreen || !assignmentsScreen) return;
+
+      const getInwardDelta = (el) => {
+        const stageRect = stage.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        return {
+          x:
+            (stageRect.left +
+              stageRect.width / 2 -
+              (elRect.left + elRect.width / 2)) *
+            0.55,
+          y:
+            (stageRect.top +
+              stageRect.height * 0.44 -
+              (elRect.top + elRect.height / 2)) *
+            0.55,
+        };
+      };
 
       const mm = gsap.matchMedia();
 
@@ -60,6 +81,9 @@ export default function HeroAnimation() {
         gsap.set(splashScreen, { opacity: 0 });
         gsap.set(assignmentsScreen, { opacity: 1, scale: 1 });
         if (circlesWrap) gsap.set(circlesWrap, { opacity: 0.9, scale: 1, x: 0 });
+        if (illustrations.length) {
+          gsap.set(illustrations, { opacity: 0.85, scale: 1, x: 0, y: 0 });
+        }
         gsap.set(downloadWrap, { opacity: 1, pointerEvents: "auto" });
         gsap.set(downloadItems, { opacity: 1, y: 0 });
         if (floatingCta) gsap.set(floatingCta, { opacity: 1 });
@@ -69,16 +93,16 @@ export default function HeroAnimation() {
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          const shiftX = () => -(Math.min(stage.clientWidth * 0.2, 235));
+          const shiftX = () => -(Math.min(stage.clientWidth * 0.26, 305));
 
           gsap.set(phoneWrap, {
             x: 0,
             y: 0,
             scale: 1,
-            transformPerspective: 1500,
-            rotateX: 8,
-            rotateY: -10,
-            rotateZ: 1.5,
+            transformPerspective: 1450,
+            rotateX: 0,
+            rotateY: 0,
+            rotateZ: 0,
             transformOrigin: "center top",
           });
 
@@ -96,6 +120,9 @@ export default function HeroAnimation() {
 
           gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           gsap.set(downloadItems, { opacity: 0, y: 24 });
+          if (illustrations.length) {
+            gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
+          }
           if (floatingCta) gsap.set(floatingCta, { opacity: 1, y: 0 });
 
           const tl = gsap.timeline({
@@ -104,11 +131,30 @@ export default function HeroAnimation() {
               start: "top 64px",
               end: () => `+=${Math.round(window.innerHeight * 1.4)}`,
               pin: true,
-              scrub: 0.6,
+              scrub: 0.7,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 10,
             },
           });
+
+          if (illustrations.length) {
+            illustrations.forEach((el) => {
+              const delta = getInwardDelta(el);
+              tl.to(
+                el,
+                {
+                  x: delta.x,
+                  y: delta.y,
+                  scale: 0.45,
+                  opacity: 0,
+                  duration: 0.34,
+                  ease: "power2.inOut",
+                },
+                0
+              );
+            });
+          }
 
           if (floatingCta) {
             tl.to(
@@ -129,13 +175,13 @@ export default function HeroAnimation() {
             0.1
           );
 
-          // Move phone left, straighten upright, and scale to fit cleanly in stage
+          // Move phone left, straighten upright, and scale to fit cleanly inside stage
           tl.to(
             phoneWrap,
             {
               x: shiftX,
-              y: 10,
-              scale: 0.58,
+              y: -48,
+              scale: 0.68,
               rotateX: 0,
               rotateY: 0,
               rotateZ: 0,
@@ -151,8 +197,8 @@ export default function HeroAnimation() {
               circlesWrap,
               {
                 x: shiftX,
-                y: 10,
-                scale: 1,
+                y: -20,
+                scale: 0.92,
                 opacity: 1,
                 duration: 0.56,
                 ease: "power2.inOut",
@@ -200,10 +246,10 @@ export default function HeroAnimation() {
             x: 0,
             y: 0,
             scale: 1,
-            transformPerspective: 1400,
-            rotateX: 7,
-            rotateY: -8,
-            rotateZ: 1.5,
+            transformPerspective: 1350,
+            rotateX: 0,
+            rotateY: 0,
+            rotateZ: 0,
             transformOrigin: "center top",
           });
 
@@ -221,6 +267,9 @@ export default function HeroAnimation() {
 
           gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           gsap.set(downloadItems, { opacity: 0, y: 20 });
+          if (illustrations.length) {
+            gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
+          }
           if (floatingCta) gsap.set(floatingCta, { opacity: 1, y: 0 });
 
           const tl = gsap.timeline({
@@ -229,11 +278,30 @@ export default function HeroAnimation() {
               start: "top 60px",
               end: () => `+=${Math.round(window.innerHeight * 1.25)}`,
               pin: true,
-              scrub: 0.6,
+              scrub: 0.7,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 10,
             },
           });
+
+          if (illustrations.length) {
+            illustrations.forEach((el) => {
+              const delta = getInwardDelta(el);
+              tl.to(
+                el,
+                {
+                  x: delta.x,
+                  y: delta.y,
+                  scale: 0.48,
+                  opacity: 0,
+                  duration: 0.34,
+                  ease: "power2.inOut",
+                },
+                0
+              );
+            });
+          }
 
           if (floatingCta) {
             tl.to(
@@ -257,8 +325,8 @@ export default function HeroAnimation() {
               phoneWrap,
               {
                 x: shiftX,
-                y: 10,
-                scale: 0.56,
+                y: -36,
+                scale: 0.58,
                 rotateX: 0,
                 rotateY: 0,
                 rotateZ: 0,
@@ -273,8 +341,8 @@ export default function HeroAnimation() {
               circlesWrap,
               {
                 x: shiftX,
-                y: 10,
-                scale: 0.94,
+                y: -16,
+                scale: 1,
                 opacity: 1,
                 duration: 0.56,
                 ease: "power2.inOut",
@@ -320,9 +388,9 @@ export default function HeroAnimation() {
             y: 0,
             scale: 1,
             transformPerspective: 1100,
-            rotateX: 6,
-            rotateY: -7,
-            rotateZ: 1.5,
+            rotateX: 0,
+            rotateY: 0,
+            rotateZ: 0,
           });
           gsap.set(splashScreen, { opacity: 1 });
           gsap.set(assignmentsScreen, { opacity: 0, scale: 1.02 });
@@ -330,8 +398,26 @@ export default function HeroAnimation() {
           if (circlesWrap) {
             gsap.set(circlesWrap, { x: 0, y: 0, scale: 0.9, opacity: 0.85 });
           }
+          if (illustrations.length) {
+            gsap.set(illustrations, { opacity: 0.85, scale: 1, x: 0, y: 0 });
+          }
           gsap.set(downloadWrap, { opacity: 1, pointerEvents: "auto" });
           gsap.set(downloadItems, { opacity: 0, y: 22 });
+
+          if (illustrations.length) {
+            gsap.to(illustrations, {
+              opacity: 0,
+              scale: 0.7,
+              duration: 0.4,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: phoneWrap,
+                start: "top 58%",
+                end: "top 25%",
+                scrub: 0.7,
+              },
+            });
+          }
 
           gsap
             .timeline({
@@ -387,21 +473,23 @@ export default function HeroAnimation() {
   return (
     <div
       ref={containerRef}
-      className="relative -mt-4 w-full overflow-x-clip sm:-mt-6 md:-mt-7"
+      className="relative -mt-4 w-full overflow-x-clip sm:-mt-6 md:-mt-10 lg:-mt-12"
     >
       <div
         ref={stageRef}
-        className="relative mx-auto flex max-w-6xl flex-col items-center justify-start px-4 pt-0 pb-6 sm:px-6 md:h-[540px] md:pb-0 lg:h-[565px] lg:px-8"
+        className="relative mx-auto flex max-w-7xl flex-col items-center justify-start px-4 pt-0 pb-8 sm:px-6 md:h-[720px] md:pb-0 lg:h-[780px] lg:px-8"
       >
-        {/* Concentric Decorative Circles BEHIND the smartphone (z-0) */}
+        {/* Decorative Photography Outline Illustrations around the smartphone */}
+        <HeroIllustrations />
+        {/* Concentric Decorative Circles BEHIND the smartphone (z-0, compact height) */}
         <div
           ref={circlesWrapRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[265px] z-0 -translate-x-1/2 -translate-y-1/2 will-change-transform md:top-[265px]"
+          className="pointer-events-none absolute left-1/2 top-[345px] z-0 -translate-x-1/2 -translate-y-1/2 will-change-transform md:top-[355px]"
         >
           {/* Outer soft coral/peach circle */}
           <div
-            className="h-[440px] w-[440px] rounded-full sm:h-[500px] sm:w-[500px] lg:h-[540px] lg:w-[540px]"
+            className="h-[340px] w-[340px] rounded-full sm:h-[390px] sm:w-[390px] lg:h-[430px] lg:w-[430px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(251,97,48,0.16) 0%, rgba(244,114,182,0.12) 62%, rgba(255,180,150,0.08) 100%)",
@@ -409,7 +497,7 @@ export default function HeroAnimation() {
           />
           {/* Middle soft pink-coral ring */}
           <div
-            className="absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[385px] sm:w-[385px] lg:h-[420px] lg:w-[420px]"
+            className="absolute left-1/2 top-1/2 h-[255px] w-[255px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[295px] sm:w-[295px] lg:h-[330px] lg:w-[330px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(230,56,73,0.14) 0%, rgba(251,97,48,0.11) 65%, transparent 100%)",
@@ -417,7 +505,7 @@ export default function HeroAnimation() {
           />
           {/* Inner subtle crimson-peach circle */}
           <div
-            className="absolute left-1/2 top-1/2 h-[225px] w-[225px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[265px] sm:w-[265px] lg:h-[295px] lg:w-[295px]"
+            className="absolute left-1/2 top-1/2 h-[175px] w-[175px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[205px] sm:w-[205px] lg:h-[230px] lg:w-[230px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(204,19,78,0.15) 0%, rgba(251,97,48,0.10) 70%, transparent 100%)",
@@ -429,7 +517,7 @@ export default function HeroAnimation() {
         <div
           ref={phoneWrapRef}
           style={{ transformStyle: "preserve-3d" }}
-          className="relative z-10 w-[clamp(290px,76vw,360px)] md:w-[clamp(340px,37vw,560px)] will-change-transform"
+          className="relative z-10 w-[clamp(300px,78vw,380px)] md:w-[clamp(400px,42vw,580px)] lg:w-[clamp(460px,44vw,640px)] will-change-transform"
         >
           <PhoneMockup className="drop-shadow-[20px_28px_40px_rgba(160,4,78,0.16)]">
             <PhoneScreenTransition />
@@ -462,10 +550,10 @@ export default function HeroAnimation() {
           />
         </a>
 
-        {/* Right-column Download Section (vertically aligned with phone, tight gap) */}
+        {/* Right-column Info & Download Section (vertically aligned with phone) */}
         <div
           ref={downloadWrapRef}
-          className="relative z-20 mt-10 flex w-full justify-center md:absolute md:right-8 md:top-[270px] md:mt-0 md:w-[390px] md:-translate-y-1/2 lg:right-14 lg:top-[275px] lg:w-[430px] xl:right-20"
+          className="relative z-20 mt-10 flex w-full justify-center md:absolute md:right-6 md:top-[355px] md:mt-0 md:w-[390px] md:-translate-y-1/2 lg:right-8 lg:top-[375px] lg:w-[490px] xl:right-10 xl:w-[520px]"
         >
           <DownloadSection />
         </div>
