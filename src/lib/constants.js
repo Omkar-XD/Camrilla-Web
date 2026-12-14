@@ -14,11 +14,11 @@ export const GOOGLE_PLAY_URL = ANDROID_PLAY_STORE_URL;
 export const DOWNLOAD_QR_URL = ANDROID_PLAY_STORE_URL;
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Blog", href: "#blog" },
-  { label: "Our Story", href: "#our-story" },
+  { label: "Home", href: "/#hero" },
+  { label: "Features", href: "/#features" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Blog", href: "/blog" },
+  { label: "Our Story", href: "/our-story" },
 ];
 
 export const HERO_COPY = {
@@ -265,6 +265,8 @@ export const TESTIMONIALS_DATA = [
   },
 ];
 
+export const BLOG_URL = "https://camrilla.com/blog/";
+
 export const BLOG_POSTS = [
   {
     id: "candid-photography",
@@ -274,7 +276,13 @@ export const BLOG_POSTS = [
     title: "What Is Candid Photography?",
     excerpt:
       "Candid photography means capturing true moments as they happen—focusing on raw, unscripted emotions without artificial posing.",
-    href: "https://camrilla.com/",
+    href: "/blog/candid-photography",
+    externalHref: "https://camrilla.com/blog/",
+    content: [
+      "Candid photography is all about capturing authentic, unposed moments as they naturally unfold. Instead of asking subjects to hold a rigid smile or look directly into the lens, a candid photographer observes emotions, expressions, and interactions in real time.",
+      "For wedding, event, and portrait photographers, candid storytelling is often what clients treasure most. Anticipating the right moment, working quietly with natural light, and staying prepared for fast-changing scenes helps turn fleeting reactions into timeless photographs.",
+      "While you focus on capturing those genuine moments behind the lens, Camrilla keeps your shoot schedules, client assignments, and payment reminders organized in the background so nothing interrupts your creative flow.",
+    ],
   },
   {
     id: "google-my-business",
@@ -284,7 +292,13 @@ export const BLOG_POSTS = [
     title: "Growing Your Photography Studio Online",
     excerpt:
       "Improve your photography business's online presence and attract more local bookings using tools like Google My Business.",
-    href: "https://camrilla.com/",
+    href: "/blog/google-my-business",
+    externalHref: "https://camrilla.com/blog/",
+    content: [
+      "Building a strong digital presence helps local clients discover your photography studio when they search for wedding, portrait, or commercial photographers nearby.",
+      "Keeping your Google My Business profile updated with recent portfolio work, accurate studio hours, contact information, and client reviews builds immediate trust before a prospect ever reaches out.",
+      "Once new inquiries start arriving, pairing your online visibility with Camrilla's Leads Manager ensures every lead receives timely follow-ups and converts smoothly into a booked assignment.",
+    ],
   },
   {
     id: "order-book-workflow",
@@ -294,7 +308,13 @@ export const BLOG_POSTS = [
     title: "Managing Assignments & Payments Without Paper",
     excerpt:
       "Replace physical order books with cloud-synced schedules, automated due reminders, and organized lead follow-ups.",
-    href: "https://camrilla.com/",
+    href: "/blog/order-book-workflow",
+    externalHref: "https://camrilla.com/blog/",
+    content: [
+      "Traditional paper diaries and scattered spreadsheets make it easy to miss double-bookings, lose client notes, or forget pending payment installments during busy photography seasons.",
+      "Moving your order book to Camrilla gives you a clear top-level view of your upcoming monthly and yearly schedule, sub-event functions, total contract amounts, and due balances—all stored safely on the cloud.",
+      "With automatic payment reminders and organized client records in your pocket, you can protect your studio's cashflow and deliver a more professional experience on every shoot.",
+    ],
   },
 ];
 

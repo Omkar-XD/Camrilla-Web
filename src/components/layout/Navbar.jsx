@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Download } from "lucide-react";
 import appLogo from "@/assets/logo/app-logo.webp";
 import { GOOGLE_PLAY_URL, NAV_LINKS, SITE_META } from "@/lib/constants";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 font-poppins sm:px-8 sm:pt-5">
@@ -38,19 +40,28 @@ export default function Navbar() {
             aria-label="Primary navigation"
             className="hidden items-center gap-4 pl-6 pr-4 lg:flex"
           >
-            {NAV_LINKS.map((item, index) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`rounded-full px-3 py-1.5 font-poppins text-[15.5px] font-medium tracking-[-0.01em] transition-colors ${
-                  index === 0
-                    ? "camrilla-gradient-text"
-                    : "text-[#111111] hover:text-[#CC134E]"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item, index) => {
+              const isActive =
+                item.href === "/our-story"
+                  ? pathname === "/our-story"
+                  : item.href === "/blog"
+                  ? pathname.startsWith("/blog")
+                  : index === 0 && pathname === "/";
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`rounded-full px-3 py-1.5 font-poppins text-[15.5px] font-medium tracking-[-0.01em] transition-colors ${
+                    isActive
+                      ? "camrilla-gradient-text"
+                      : "text-[#111111] hover:text-[#CC134E]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <a
@@ -88,14 +99,14 @@ export default function Navbar() {
             className="flex flex-col space-y-1"
           >
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-2xl px-4 py-2.5 text-sm font-medium text-[#1A1215] transition-colors hover:bg-[#FFF0EC] hover:text-[#CC134E]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href={GOOGLE_PLAY_URL}

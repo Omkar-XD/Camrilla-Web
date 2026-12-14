@@ -2,14 +2,15 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import thumb1Img from "@/assets/images/Photography_Studio_Management_App_1.png";
 import thumb2Img from "@/assets/images/Photography_CRM_Software.png";
 import thumb3Img from "@/assets/images/Photography_Studio_Management_App_4.png";
-import { BLOG_POSTS } from "@/lib/constants";
+import { BLOG_POSTS, BLOG_URL } from "@/lib/constants";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -118,18 +119,35 @@ export default function BlogPreview() {
                   </p>
                 </div>
 
-                <a
+                <Link
                   href={post.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#CC134E] transition-colors hover:text-[#A0044E]"
                 >
                   <span>Read More</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/blog"
+            className="camrilla-gradient inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
+          >
+            <span>View All Posts</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={BLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E7D5DA] bg-white px-5 py-2.5 text-sm font-semibold text-[#1A1215] transition-colors hover:border-[#CC134E] hover:text-[#CC134E]"
+          >
+            <span>camrilla.com/blog</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
