@@ -265,11 +265,11 @@ export default function Features() {
 
       <div
         ref={showcaseRef}
-        className="mx-auto flex min-h-[540px] max-w-[1360px] flex-col-reverse items-center justify-center gap-10 px-4 sm:px-6 md:gap-12 xl:min-h-[600px] xl:flex-row xl:items-center xl:gap-6 xl:px-8"
+        className="mx-auto flex min-h-[560px] max-w-[1400px] flex-col-reverse items-center justify-center gap-10 px-4 sm:px-6 md:gap-12 xl:min-h-[640px] xl:flex-row xl:items-center xl:gap-6 xl:px-8"
       >
         {/* LEFT: FOUR SQUARE FEATURE CARDS */}
 
-        <div className="relative z-20 grid w-full min-w-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-14 xl:grid-cols-4 xl:gap-4">
+        <div className="relative z-20 grid w-full min-w-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-14 xl:grid-cols-4 xl:gap-3.5">
 
           {CAMRILLA_FEATURES.map((feature, index) => {
             const Icon =
@@ -286,9 +286,9 @@ export default function Features() {
               >
                 {/* ICON */}
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white text-[#CC134E] shadow-[0_2px_10px_rgba(26,18,21,0.035)]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-white text-[#CC134E] shadow-[0_2px_10px_rgba(26,18,21,0.035)]">
                   <Icon
-                    className="h-[19px] w-[19px]"
+                    className="h-[18px] w-[18px]"
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
@@ -296,13 +296,13 @@ export default function Features() {
 
                 {/* TITLE */}
 
-                <h3 className="mt-3.5 font-serif text-[19px] leading-snug font-semibold text-[#1A1215] xl:text-[19px]">
+                <h3 className="mt-3 font-serif text-[18px] leading-snug font-semibold text-[#1A1215] xl:text-[18.5px]">
                   {feature.title}
                 </h3>
 
                 {/* DESCRIPTION */}
 
-                <p className="mt-1.5 break-words text-[12px] leading-[1.45] text-[#3A3035] xl:text-[11.5px]">
+                <p className="mt-1.5 break-words text-[12px] leading-[1.45] text-[#3A3035] xl:text-[11px] xl:leading-[1.4]">
                   {feature.description}
                 </p>
               </article>
@@ -314,7 +314,7 @@ export default function Features() {
 
         <div
           ref={phoneWrapRef}
-          className="relative z-10 flex w-[320px] shrink-0 justify-center sm:w-[350px] xl:w-[360px]"
+          className="relative z-10 flex w-[340px] shrink-0 justify-center sm:w-[390px] xl:w-[430px]"
         >
           <PhoneMockup className="z-10 w-full drop-shadow-[0_24px_48px_rgba(160,4,78,0.15)]">
 

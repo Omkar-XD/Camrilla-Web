@@ -37,15 +37,15 @@ export default function FAQ() {
               plans, cloud data safety, and support.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-[#F0E4E6] bg-white p-5 shadow-xs">
-              <p className="text-xs font-semibold tracking-wider text-[#CC134E] uppercase">
+            <div className="mt-8 rounded-2xl border border-white/10 bg-[#1A1215] p-5 text-white shadow-[0_14px_34px_rgba(26,18,21,0.14)]">
+              <p className="text-xs font-semibold tracking-wider text-[#FB6130] uppercase">
                 Need direct help?
               </p>
-              <p className="mt-1.5 text-sm text-[#5C4D52]">
+              <p className="mt-1.5 text-sm text-white/75">
                 Reach our team at{" "}
                 <a
                   href="mailto:camrilla.app@gmail.com"
-                  className="font-semibold text-[#1A1215] underline decoration-[#FB6130] underline-offset-4 hover:text-[#CC134E]"
+                  className="font-semibold text-white underline decoration-[#FB6130] underline-offset-4 hover:text-[#FB6130]"
                 >
                   camrilla.app@gmail.com
                 </a>
@@ -64,10 +64,10 @@ export default function FAQ() {
                 <div
                   key={item.question}
                   className={cn(
-                    "overflow-hidden rounded-2xl border bg-white transition-shadow",
+                    "overflow-hidden rounded-2xl border bg-[#1A1215] text-white transition-shadow",
                     isOpen
-                      ? "border-[#E63849]/35 shadow-[0_12px_30px_rgba(204,19,78,0.06)]"
-                      : "border-[#F0E4E6] shadow-xs"
+                      ? "border-[#FB6130]/45 shadow-[0_14px_36px_rgba(204,19,78,0.16)]"
+                      : "border-white/10 shadow-[0_8px_24px_rgba(26,18,21,0.1)]"
                   )}
                 >
                   <button
@@ -76,14 +76,14 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC134E]"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB6130]"
                   >
-                    <span className="font-heading text-base font-bold text-[#1A1215] sm:text-[17px]">
+                    <span className="font-heading text-base font-bold text-white sm:text-[17px]">
                       {item.question}
                     </span>
                     <ChevronDown
                       className={cn(
-                        "h-5 w-5 shrink-0 text-[#CC134E] transition-transform duration-300",
+                        "h-5 w-5 shrink-0 text-[#FB6130] transition-transform duration-300",
                         isOpen && "rotate-180"
                       )}
                       aria-hidden="true"
@@ -102,7 +102,7 @@ export default function FAQ() {
                     )}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-5 pb-5 text-sm leading-relaxed text-[#5C4D52] sm:px-6 sm:pb-6">
+                      <p className="px-5 pb-5 text-sm leading-relaxed text-white/75 sm:px-6 sm:pb-6">
                         {item.answer}
                       </p>
                     </div>

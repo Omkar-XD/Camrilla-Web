@@ -24,7 +24,7 @@ export default function DownloadCTA() {
     <section
       id="community"
       aria-labelledby="newsletter-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-[#FFF4EC] via-[#FFF2F4] to-[#FDECF3] py-16 sm:py-20"
+      className="relative overflow-hidden bg-gradient-to-br from-[#FFF4EC] via-[#FFF2F4] to-[#FDECF3] pt-16 pb-32 sm:pt-20 sm:pb-36"
     >
       {/* Subtle ambient Camrilla glows */}
       <div

@@ -10,7 +10,7 @@ export default function QRDownloadCard({ className }) {
         </span>
       </h2>
 
-      <p className="mt-3 text-sm leading-relaxed text-[#5C4D52] sm:text-[15px]">
+      <p className="mt-3 font-poppins text-sm leading-relaxed text-[#5C4D52] sm:text-[15px]">
         Camrilla, an app designed to serve the need of the photography CRM and
         photography studio management software. Fulfill your CRM for
         photographers need with our specifically curated app that also serves the
@@ -18,7 +18,7 @@ export default function QRDownloadCard({ className }) {
         small and clean solution for all professional photographers out there.
       </p>
 
-      <p className="mt-3 text-sm font-medium text-[#1A1215] sm:text-[15px]">
+      <p className="mt-3 font-poppins text-sm font-medium text-[#1A1215] sm:text-[15px]">
         It solves a simple but quite important problem of{" "}
         <span className="camrilla-gradient-text font-semibold">
           Order – Cash – Reminder.

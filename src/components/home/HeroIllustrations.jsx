@@ -20,6 +20,77 @@ export default function HeroIllustrations() {
         </defs>
       </svg>
 
+      {/* Curved Dashed Connector Lines showing the central phone managing each photography element */}
+      <svg
+        data-hero-connectors
+        viewBox="0 0 1280 780"
+        fill="none"
+        className="hidden md:block absolute inset-0 h-full w-full will-change-[transform,opacity]"
+      >
+        <defs>
+          <linearGradient id="connLeftGrad" x1="100%" y1="50%" x2="0%" y2="50%">
+            <stop offset="0%" stopColor="#CC134E" stopOpacity="0.45" />
+            <stop offset="55%" stopColor="#E63849" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#FB6130" stopOpacity="0.28" />
+          </linearGradient>
+          <linearGradient id="connRightGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stopColor="#CC134E" stopOpacity="0.45" />
+            <stop offset="55%" stopColor="#E63849" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#FB6130" stopOpacity="0.28" />
+          </linearGradient>
+        </defs>
+
+        {/* Left: Phone -> Camera (upper-left) */}
+        <path
+          d="M 485 280 C 375 275, 290 225, 195 160"
+          stroke="url(#connLeftGrad)"
+          strokeWidth="1.9"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="195" cy="160" r="3.5" fill="#FB6130" fillOpacity="0.55" />
+
+        {/* Left: Phone -> Photo Frame (lower-left) */}
+        <path
+          d="M 475 455 C 365 455, 305 405, 215 415"
+          stroke="url(#connLeftGrad)"
+          strokeWidth="1.9"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="215" cy="415" r="3.5" fill="#E63849" fillOpacity="0.55" />
+
+        {/* Right: Phone -> Drone (upper-right) */}
+        <path
+          d="M 795 270 C 905 260, 995 195, 1085 135"
+          stroke="url(#connRightGrad)"
+          strokeWidth="1.9"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="1085" cy="135" r="3.5" fill="#FB6130" fillOpacity="0.55" />
+
+        {/* Right: Phone -> Studio Light (middle-right) */}
+        <path
+          d="M 805 390 C 910 385, 995 365, 1085 350"
+          stroke="url(#connRightGrad)"
+          strokeWidth="1.9"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="1085" cy="350" r="3.5" fill="#E63849" fillOpacity="0.55" />
+
+        {/* Right: Phone -> Film Strip (lower-right) */}
+        <path
+          d="M 795 515 C 890 520, 965 515, 1045 505"
+          stroke="url(#connRightGrad)"
+          strokeWidth="1.9"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="1045" cy="505" r="3.5" fill="#CC134E" fillOpacity="0.55" />
+      </svg>
+
       {/* 1. Upper-Left: Camera Illustration */}
       <div
         data-hero-illust="camera"

@@ -11,7 +11,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8 sm:pt-5">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 font-poppins sm:px-8 sm:pt-5">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         {/* Independent Top-Left Camrilla Logo */}
         <Link
@@ -36,16 +36,16 @@ export default function Navbar() {
         <div className="pointer-events-auto flex items-center rounded-full bg-white p-1.5 shadow-[0_8px_28px_rgba(26,18,21,0.06)]">
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-3 pl-5 pr-3 lg:flex"
+            className="hidden items-center gap-4 pl-6 pr-4 lg:flex"
           >
             {NAV_LINKS.map((item, index) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3.5 py-1.5 font-sans text-[15px] font-normal tracking-normal transition-colors ${
+                className={`rounded-full px-3 py-1.5 font-poppins text-[15.5px] font-medium tracking-[-0.01em] transition-colors ${
                   index === 0
                     ? "camrilla-gradient-text"
-                    : "text-[#1A1215] hover:text-[#CC134E]"
+                    : "text-[#111111] hover:text-[#CC134E]"
                 }`}
               >
                 {item.label}

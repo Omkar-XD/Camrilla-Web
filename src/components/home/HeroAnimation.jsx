@@ -45,6 +45,7 @@ export default function HeroAnimation() {
       const illustrations = Array.from(
         stage.querySelectorAll("[data-hero-illust]")
       );
+      const connectors = stage.querySelector("[data-hero-connectors]");
 
       if (!splashScreen || !assignmentsScreen) return;
 
@@ -83,6 +84,9 @@ export default function HeroAnimation() {
         if (circlesWrap) gsap.set(circlesWrap, { opacity: 0.9, scale: 1, x: 0 });
         if (illustrations.length) {
           gsap.set(illustrations, { opacity: 0.85, scale: 1, x: 0, y: 0 });
+        }
+        if (connectors) {
+          gsap.set(connectors, { opacity: 0.85, scale: 1 });
         }
         gsap.set(downloadWrap, { opacity: 1, pointerEvents: "auto" });
         gsap.set(downloadItems, { opacity: 1, y: 0 });
@@ -123,6 +127,9 @@ export default function HeroAnimation() {
           if (illustrations.length) {
             gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
           }
+          if (connectors) {
+            gsap.set(connectors, { opacity: 1, scale: 1 });
+          }
           if (floatingCta) gsap.set(floatingCta, { opacity: 1, y: 0 });
 
           const tl = gsap.timeline({
@@ -137,6 +144,19 @@ export default function HeroAnimation() {
               refreshPriority: 10,
             },
           });
+
+          if (connectors) {
+            tl.to(
+              connectors,
+              {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.24,
+                ease: "power2.inOut",
+              },
+              0
+            );
+          }
 
           if (illustrations.length) {
             illustrations.forEach((el) => {
@@ -270,6 +290,9 @@ export default function HeroAnimation() {
           if (illustrations.length) {
             gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
           }
+          if (connectors) {
+            gsap.set(connectors, { opacity: 1, scale: 1 });
+          }
           if (floatingCta) gsap.set(floatingCta, { opacity: 1, y: 0 });
 
           const tl = gsap.timeline({
@@ -284,6 +307,19 @@ export default function HeroAnimation() {
               refreshPriority: 10,
             },
           });
+
+          if (connectors) {
+            tl.to(
+              connectors,
+              {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.24,
+                ease: "power2.inOut",
+              },
+              0
+            );
+          }
 
           if (illustrations.length) {
             illustrations.forEach((el) => {
