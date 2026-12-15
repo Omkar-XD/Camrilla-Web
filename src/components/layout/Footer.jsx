@@ -47,7 +47,7 @@ export default function Footer() {
             <h2 className="font-sans text-2xl leading-tight font-bold tracking-tight text-white sm:text-[1.75rem]">
               Ready to Organize Your Photography Business?
             </h2>
-            <p className="mt-2.5 font-poppins text-sm leading-relaxed text-white/90 sm:text-[15px]">
+            <p className="mt-2.5 font-poppins text-[16px] leading-relaxed text-white/90">
               Download Camrilla and manage your assignments, leads, payments,
               and reminders effortlessly.
             </p>

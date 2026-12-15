@@ -38,16 +38,6 @@ const SCREEN_BOUNDS = {
   height: "76.41%",
 };
 
-// Extra panels create previews on both sides.
-const PANEL_INDICES = Array.from(
-  { length: TOTAL + 2 },
-  (_, index) => index - 1
-);
-
-function getScreenshot(index) {
-  return SCREENSHOTS[((index % TOTAL) + TOTAL) % TOTAL];
-}
-
 function getStepPx() {
   if (window.innerWidth >= 1024) return 215;
   if (window.innerWidth >= 768) return 168;
@@ -99,8 +89,9 @@ export default function PeekInside() {
         panels.forEach((panel) => {
           const index = Number(panel.dataset.index);
 
-          // Active screenshot stays in the center.
-          const relativePosition = position - index;
+          // Active screenshot stays in the center; upcoming screens sit to the right,
+          // previous screens sit to the left.
+          const relativePosition = index - position;
           const distance = Math.abs(relativePosition);
 
           // Horizontal movement.
@@ -262,13 +253,12 @@ export default function PeekInside() {
 
     if (!drag.moved) return;
 
-    // Dragging right advances to the previous screenshot
-    // visually entering from the left side.
+    // Dragging left advances to the next screenshot entering from the right.
     const nextPosition = Math.max(
       0,
       Math.min(
         LAST_INDEX,
-        drag.startPosition +
+        drag.startPosition -
         deltaX / stepPxRef.current
       )
     );
@@ -385,30 +375,28 @@ export default function PeekInside() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className="relative mx-auto mt-8 flex h-[530px] w-full max-w-[1500px] touch-pan-y select-none flex-col items-center justify-center cursor-grab active:cursor-grabbing focus-visible:outline-none sm:mt-10 sm:h-[640px] lg:mt-12 lg:h-[740px]"
+        className="relative mx-auto mt-8 flex w-full max-w-[1500px] touch-pan-y select-none flex-col items-center justify-center py-4 cursor-grab active:cursor-grabbing focus-visible:outline-none sm:mt-10 lg:mt-12"
       >
-        {/* Background lighting */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-[440px] sm:w-[440px] lg:h-[540px] lg:w-[540px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(251,97,48,0.16) 0%, rgba(230,56,73,0.12) 45%, rgba(204,19,78,0.07) 70%, transparent 100%)",
-          }}
-        />
+        <div className="relative flex w-full items-center justify-center">
+          {/* Background lighting */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-[440px] sm:w-[440px] lg:h-[540px] lg:w-[540px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(251,97,48,0.16) 0%, rgba(230,56,73,0.12) 45%, rgba(204,19,78,0.07) 70%, transparent 100%)",
+            }}
+          />
 
-        {/* Surrounding screenshots */}
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          {PANEL_INDICES.map((index) => {
-            const shot = getScreenshot(index);
-
-            return (
+          {/* Surrounding screenshots */}
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+            {SCREENSHOTS.map((shot, index) => (
               <div
-                key={`panel-${index}`}
+                key={`panel-${shot.id}`}
                 data-peek-panel
                 data-index={index}
                 aria-hidden="true"
-                className="absolute left-1/2 top-[48%] h-[245px] w-[138px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md bg-white shadow-[0_15px_35px_rgba(26,18,21,0.14)] will-change-transform sm:h-[355px] sm:w-[200px] lg:h-[455px] lg:w-[256px]"
+                className="absolute left-1/2 top-1/2 h-[245px] w-[138px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md bg-white shadow-[0_15px_35px_rgba(26,18,21,0.14)] will-change-transform sm:h-[355px] sm:w-[200px] lg:h-[455px] lg:w-[256px]"
               >
                 <Image
                   src={shot.image}
@@ -418,46 +406,47 @@ export default function PeekInside() {
                   className="object-contain"
                 />
               </div>
-            );
-          })}
-        </div>
-
-        {/* Central smartphone */}
-        <div className="pointer-events-none relative z-40 aspect-[348/691] w-[205px] shrink-0 select-none sm:w-[265px] lg:w-[320px]">
-
-          {/* Actual screenshot viewport */}
-          <div
-            className="absolute z-10 overflow-hidden bg-[#FFF4F3]"
-            style={SCREEN_BOUNDS}
-          >
-            {SCREENSHOTS.map((shot, index) => (
-              <div
-                key={`phone-screen-${shot.id}`}
-                data-phone-screen
-                data-index={index}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={shot.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 767px) 174px, (max-width: 1023px) 225px, 271px"
-                  className="object-contain"
-                  priority={index === 0}
-                />
-              </div>
             ))}
           </div>
 
-          {/* Transparent smartphone frame */}
-          <Image
-            src={silverPhoneFrame}
-            alt="Camrilla application displayed on a smartphone"
-            fill
-            sizes="(max-width: 767px) 205px, (max-width: 1023px) 265px, 320px"
-            className="absolute inset-0 z-20 object-contain drop-shadow-[0_22px_45px_rgba(26,18,21,0.19)]"
-            priority
-          />
+          {/* Central smartphone */}
+          <div className="pointer-events-none relative z-40 aspect-[348/691] w-[205px] shrink-0 select-none sm:w-[265px] lg:w-[320px]">
+
+            {/* Actual screenshot viewport */}
+            <div
+              className="absolute z-10 overflow-hidden bg-[#FFF4F3]"
+              style={SCREEN_BOUNDS}
+            >
+              {SCREENSHOTS.map((shot, index) => (
+                <div
+                  key={`phone-screen-${shot.id}`}
+                  data-phone-screen
+                  data-index={index}
+                  style={{ opacity: index === 0 ? 1 : 0 }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={shot.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 767px) 174px, (max-width: 1023px) 225px, 271px"
+                    className="object-contain"
+                    priority={index === 0}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Transparent smartphone frame */}
+            <Image
+              src={silverPhoneFrame}
+              alt="Camrilla application displayed on a smartphone"
+              fill
+              sizes="(max-width: 767px) 205px, (max-width: 1023px) 265px, 320px"
+              className="absolute inset-0 z-20 object-contain drop-shadow-[0_22px_45px_rgba(26,18,21,0.19)]"
+              priority
+            />
+          </div>
         </div>
 
         {/* Navigation controls placed cleanly below the phone bezel */}

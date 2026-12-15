@@ -91,7 +91,7 @@ export default function AppShowcase() {
           >
             <h2
               id="auto-receipts-heading"
-              className="font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[2.95rem]"
+              className="font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
             >
               {AUTO_RECEIPTS_COPY.headingPrefix}{" "}
               <span className="camrilla-gradient-text">
@@ -99,7 +99,7 @@ export default function AppShowcase() {
               </span>
             </h2>
 
-            <p className="mt-2.5 flex items-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase sm:text-[13px]">
+            <p className="mt-2.5 flex items-center gap-3 text-[16px] font-semibold tracking-[0.22em] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
               <span className="camrilla-gradient-text">{AUTO_RECEIPTS_COPY.eyebrow}</span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />

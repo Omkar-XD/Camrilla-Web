@@ -40,7 +40,7 @@ export default function DownloadCTA() {
         <div className="rounded-3xl border border-[#F0DFE3] bg-white/85 px-6 py-10 text-center shadow-[0_24px_60px_rgba(204,19,78,0.08)] backdrop-blur-md sm:px-12 sm:py-14">
           <h2
             id="newsletter-heading"
-            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[2.95rem]"
+            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
           >
             {NEWSLETTER_COPY.headingPrefix}{" "}
             <span className="camrilla-gradient-text">
@@ -48,7 +48,7 @@ export default function DownloadCTA() {
             </span>
           </h2>
 
-          <p className="mt-2.5 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase sm:text-[13px]">
+          <p className="mt-2.5 flex items-center justify-center gap-3 text-[16px] font-semibold tracking-[0.22em] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
             <span className="camrilla-gradient-text">{NEWSLETTER_COPY.eyebrow}</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />

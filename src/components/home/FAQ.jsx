@@ -20,7 +20,7 @@ export default function FAQ() {
           <div className="lg:col-span-5">
             <h2
               id="faq-heading"
-              className="font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[2.95rem]"
+              className="font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
             >
               Frequently Asked{" "}
               <span className="camrilla-gradient-text">Questions</span>

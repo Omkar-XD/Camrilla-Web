@@ -93,7 +93,7 @@ export default function BrandBanner() {
 
         <h2
           id="brand-banner-heading"
-          className="mt-5 font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-white sm:text-4xl lg:text-[3.1rem]"
+          className="mt-5 font-serif text-3xl leading-tight font-normal italic tracking-[-0.015em] text-white sm:text-4xl lg:text-[56px]"
         >
           {BRAND_BANNER_COPY.headingPrefix}{" "}
           <span className="text-[#FFD0BE]">

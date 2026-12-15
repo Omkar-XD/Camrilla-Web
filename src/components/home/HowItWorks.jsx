@@ -439,12 +439,12 @@ export default function HowItWorks() {
         <div className="mx-auto mb-2 max-w-2xl text-center sm:mb-3">
           <h2
             id="how-it-works-heading"
-            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[3.1rem]"
+            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
           >
             How Does{" "}
             <span className="camrilla-gradient-text">Camrilla Work?</span>
           </h2>
-          <p className="mt-2.5 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase sm:text-[13px]">
+          <p className="mt-2.5 flex items-center justify-center gap-3 text-[16px] font-semibold tracking-[0.22em] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
             <span className="camrilla-gradient-text">HOW IT WORKS</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />

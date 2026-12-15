@@ -103,14 +103,14 @@ export default function WhyCamrilla() {
         <div className="mx-auto max-w-3xl text-center">
           <h2
             id="why-camrilla-heading"
-            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[2.95rem]"
+            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
           >
             Why Camrilla Is the Best Business Software{" "}
             <span className="camrilla-gradient-text">
               for Photographers
             </span>
           </h2>
-          <p className="mt-2.5 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase sm:text-[13px]">
+          <p className="mt-2.5 flex items-center justify-center gap-3 text-[16px] font-semibold tracking-[0.22em] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
             <span className="camrilla-gradient-text">WHY CAMRILLA</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[#1A1215]" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function WhyCamrilla() {
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-serif text-xl font-normal text-[#1A1215]">
+                  <h3 className="mt-5 font-serif text-[22px] font-normal text-[#1A1215]">
                     {benefit.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#5C4D52]">

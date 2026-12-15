@@ -122,8 +122,8 @@ export default function HeroAnimation() {
             });
           }
 
-          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           gsap.set(downloadItems, { opacity: 0, y: 24 });
+          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           if (illustrations.length) {
             gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
           }
@@ -285,8 +285,8 @@ export default function HeroAnimation() {
             });
           }
 
-          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           gsap.set(downloadItems, { opacity: 0, y: 20 });
+          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "none" });
           if (illustrations.length) {
             gsap.set(illustrations, { opacity: 1, scale: 1, x: 0, y: 0 });
           }
@@ -437,8 +437,8 @@ export default function HeroAnimation() {
           if (illustrations.length) {
             gsap.set(illustrations, { opacity: 0.85, scale: 1, x: 0, y: 0 });
           }
-          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "auto" });
           gsap.set(downloadItems, { opacity: 0, y: 22 });
+          gsap.set(downloadWrap, { opacity: 1, pointerEvents: "auto" });
 
           if (illustrations.length) {
             gsap.to(illustrations, {
@@ -589,7 +589,7 @@ export default function HeroAnimation() {
         {/* Right-column Info & Download Section (vertically aligned with phone) */}
         <div
           ref={downloadWrapRef}
-          className="relative z-20 mt-10 flex w-full justify-center md:absolute md:right-6 md:top-[355px] md:mt-0 md:w-[390px] md:-translate-y-1/2 lg:right-8 lg:top-[375px] lg:w-[490px] xl:right-10 xl:w-[520px]"
+          className="pointer-events-none relative z-20 mt-10 flex w-full justify-center opacity-0 md:absolute md:right-6 md:top-[355px] md:mt-0 md:w-[390px] md:-translate-y-1/2 lg:right-8 lg:top-[375px] lg:w-[490px] xl:right-10 xl:w-[520px]"
         >
           <DownloadSection />
         </div>

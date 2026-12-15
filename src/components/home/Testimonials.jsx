@@ -168,7 +168,7 @@ export default function Testimonials() {
           <div>
             <h2
               id="testimonials-heading"
-              className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-white sm:text-4xl lg:text-[3.1rem]"
+              className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-white sm:text-4xl lg:text-[56px]"
             >
               Some Talk of Our{" "}
               <span className="camrilla-gradient-text">

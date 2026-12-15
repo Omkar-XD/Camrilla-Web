@@ -69,7 +69,7 @@ export default function BlogPreview() {
         <div className="mx-auto max-w-2xl text-center">
           <h2
             id="blog-heading"
-            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[3.1rem]"
+            className="font-serif text-3xl font-normal italic tracking-[-0.015em] text-[#1A1215] sm:text-4xl lg:text-[56px]"
           >
             Our Latest{" "}
             <span className="camrilla-gradient-text">Posts</span>
