@@ -2,7 +2,7 @@ import "./globals.css";
 import { SITE_META } from "@/lib/constants";
 
 export const metadata = {
-  title: SITE_META.title,
+  title: "Camrilla | Studio Management",
   description: SITE_META.description,
 };
 
